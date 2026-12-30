@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>辰18 · 聊天</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="auth-view">
+    <h1>辰18 · 聊天</h1>
+    <p class="sub">输入用户名和密码，注册或登录</p>
+    <input id="username" type="text" placeholder="用户名（英文数字）">
+    <input id="password" type="password" placeholder="密码">
+    <button id="btn-register">注册</button>
+    <button id="btn-login">登录</button>
+    <p id="auth-msg"></p>
+  </div>
+
+  <div id="app-view" style="display:none">
+    <aside id="sidebar">
+      <div class="me" id="current-user"></div>
+      <div class="section-title">群聊</div>
+      <ul id="group-list"></ul>
+      <button id="btn-join-group">加入群聊</button>
+      <button id="btn-logout">退出登录</button>
+    </aside>
+    <main id="chat-area">
+      <header id="chat-header">选择一个群聊</header>
+      <div id="messages"></div>
+      <div id="input-row">
+        <input id="msg-input" type="text" placeholder="输入消息...">
+        <button id="btn-send">发送</button>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
