@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>辰18 · 聊天</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/easemob-websdk@latest/bundle/im-sdk-web.iife.js"></script>
+</head>
+<body>
+  <div id="auth-view">
+    <h1>辰18 · 聊天</h1>
+    <p class="sub">输入用户 ID 和 Token 登录</p>
+    <input id="userid" type="text" placeholder="用户 ID（如 chen18official）">
+    <input id="token" type="text" placeholder="Token">
+    <button id="btn-login">登录</button>
+    <p id="auth-msg"></p>
+  </div>
+
+  <div id="app-view" style="display:none">
+    <aside id="sidebar">
+      <div class="me" id="current-user"></div>
+      <div class="section-title">好友</div>
+      <ul id="friend-list"></ul>
+      <button id="btn-add-friend">+ 添加好友</button>
+      <div class="section-title">群聊</div>
+      <ul id="group-list"></ul>
+      <button id="btn-join-group">加入群聊</button>
+      <button id="btn-logout">退出登录</button>
+    </aside>
+    <main id="chat-area">
+      <header id="chat-header">选择好友或群聊</header>
+      <div id="messages"></div>
+      <div id="input-row">
+        <input id="msg-input" type="text" placeholder="输入消息...">
+        <button id="btn-send">发送</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    window.addEventListener('error', e => {
+      const p = document.getElementById('auth-msg');
+      if (p) { p.style.color = '#f04747'; p.textContent = '脚本错误：' + e.message; }
+    });
+    window.addEventListener('unhandledrejection', e => {
+      const p = document.getElementById('auth-msg');
+      if (p) { p.style.color = '#f04747'; p.textContent = '异步错误：' + (e.reason && e.reason.message ? e.reason.message : e.reason); }
+    });
+  </script>
+</body>
+</html>
