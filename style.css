@@ -1,0 +1,45 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, -apple-system, sans-serif; background: #36393f; color: #dcddde; height: 100vh; overflow: hidden; }
+
+#auth-view { max-width: 340px; margin: 80px auto; display: flex; flex-direction: column; gap: 12px; padding: 0 16px; }
+#auth-view h1 { color: #fff; font-size: 26px; text-align: center; }
+#auth-view .sub { color: #96989d; font-size: 13px; text-align: center; }
+#auth-view input { padding: 12px; border-radius: 8px; border: none; background: #40444b; color: #fff; font-size: 15px; }
+#auth-view button { padding: 12px; border-radius: 8px; border: none; background: #5865f2; color: #fff; font-size: 15px; cursor: pointer; }
+#auth-view button:active { opacity: 0.85; }
+#auth-msg { color: #f04747; font-size: 13px; text-align: center; min-height: 20px; }
+
+#app-view { display: flex; height: 100vh; }
+#sidebar { width: 220px; background: #2f3136; padding: 12px 8px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; flex-shrink: 0; }
+#sidebar .me { color: #fff; font-weight: 600; padding: 8px; background: #202225; border-radius: 6px; font-size: 14px; word-break: break-all; }
+#sidebar .section-title { color: #96989d; font-size: 12px; text-transform: uppercase; padding: 6px 8px; margin-top: 6px; }
+#friend-list, #group-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+#friend-list li, #group-list li { padding: 8px 10px; border-radius: 6px; cursor: pointer; font-size: 14px; color: #dcddde; word-break: break-all; }
+#friend-list li:hover, #group-list li:hover { background: #40444b; }
+#friend-list li.active, #group-list li.active { background: #5865f2; color: #fff; }
+#sidebar button { padding: 9px; border-radius: 6px; border: none; background: #40444b; color: #dcddde; font-size: 13px; cursor: pointer; }
+#sidebar button:active { opacity: 0.8; }
+#btn-logout { margin-top: auto; background: #f04747; color: #fff; }
+
+#chat-area { flex: 1; display: flex; flex-direction: column; background: #36393f; min-width: 0; }
+#chat-header { padding: 14px 16px; background: #2f3136; color: #fff; font-weight: 600; font-size: 15px; border-bottom: 1px solid #202225; }
+#messages { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.msg { max-width: 75%; padding: 8px 12px; border-radius: 10px; font-size: 14px; word-break: break-word; }
+.msg .name { font-size: 11px; color: #96989d; margin-bottom: 2px; }
+.msg.mine { background: #5865f2; color: #fff; align-self: flex-end; border-bottom-right-radius: 3px; }
+.msg.other { background: #40444b; color: #dcddde; align-self: flex-start; border-bottom-left-radius: 3px; }
+
+#input-row { display: flex; gap: 8px; padding: 10px 12px; background: #2f3136; }
+#input-row input { flex: 1; padding: 12px; border-radius: 8px; border: none; background: #40444b; color: #fff; font-size: 15px; }
+#input-row button { padding: 12px 20px; border-radius: 8px; border: none; background: #5865f2; color: #fff; font-size: 15px; cursor: pointer; }
+
+#posts-view { flex: 1; display: flex; flex-direction: column; overflow-y: auto; padding: 12px; gap: 10px; }
+#post-input-row { display: flex; flex-direction: column; gap: 8px; }
+#post-input { width: 100%; height: 80px; padding: 10px; border-radius: 8px; border: none; background: #40444b; color: #fff; font-size: 14px; resize: none; }
+#btn-post-send { padding: 10px; border-radius: 8px; border: none; background: #5865f2; color: #fff; font-size: 14px; cursor: pointer; align-self: flex-end; }
+#post-list { display: flex; flex-direction: column; gap: 8px; }
+
+@media (max-width: 600px) {
+  #sidebar { width: 150px; }
+  #sidebar .me { font-size: 12px; }
+}
